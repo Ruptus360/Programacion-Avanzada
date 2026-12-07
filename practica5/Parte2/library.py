@@ -34,7 +34,7 @@ class library:
         user = self.users.get(user_id)
         book = self.books.get(isbn)
         if user and book and not book.prestado:
-            book.borrowed = True
+            book.prestado = True
             user.borrowed_books.append(isbn)
             return True
         return False
@@ -43,8 +43,8 @@ class library:
         """Devuelve un libro prestado por el usuario."""
         user = self.users.get(user_id)
         book = self.books.get(isbn)
-        if user and book and book.borrowed and isbn in user.borrowed_books:
-            book.borrowed = False
+        if user and book and book.prestado and isbn in user.borrowed_books:
+            book.prestado = False
             user.borrowed_books.remove(isbn)
             return True
         return False
@@ -52,11 +52,11 @@ class library:
     def search_by_title(self, query: str) -> list[Book]:
         """Busca libros por coincidencia parcial en el título (sin mayúsculas)."""
         term = query.lower()
-        return [b for b in self.books.values() if term in b.title.lower()]
+        return [b for b in self.books.values() if term in b.titulo.lower()]
 
     def search_by_author(self, query: str) -> list[Book]:
         """Busca libros por coincidencia parcial en el autor (sin mayúsculas)."""
         term = query.lower()
-        return [b for b in self.books.values() if term in b.author.lower()]
+        return [b for b in self.books.values() if term in b.autor.lower()]
 
     
