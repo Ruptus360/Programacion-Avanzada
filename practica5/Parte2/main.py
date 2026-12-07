@@ -14,7 +14,7 @@ def mostrar_menu() -> None:
 
 def main() -> None:
     """Ejecuta el menú interactivo de la biblioteca."""
-    biblioteca = Biblioteca()
+    biblioteca = library()
 
     while True:
         mostrar_menu()
@@ -23,25 +23,25 @@ def main() -> None:
         if opcion == "1":
             titulo = input("Título: ").strip()
             autor = input("Autor: ").strip()
-            libro = biblioteca.agregar_libro(titulo, autor)
+            libro = biblioteca.add_book(titulo, autor)
             print("Añadido:", libro)
         elif opcion == "2":
             isbn = input("ISBN: ").strip()
-            print("Eliminado." if biblioteca.eliminar_libro(isbn) else "No encontrado.")
+            print("Eliminado." if biblioteca.remove_book(isbn) else "No encontrado.")
         elif opcion == "3":
             nombre = input("Nombre usuario: ").strip()
-            usuario = biblioteca.registrar_usuario(nombre)
+            usuario = biblioteca.register_user(nombre)
             print("Registrado:", usuario)
         elif opcion == "4":
             id_usuario = input("ID usuario: ").strip()
             isbn = input("ISBN libro: ").strip()
-            print("Préstamo realizado." if biblioteca.prestar_libro(id_usuario, isbn) else "No disponible.")
+            print("Préstamo realizado." if biblioteca.borrow_book(id_usuario, isbn) else "No disponible.")
         elif opcion == "5":
             id_usuario = input("ID usuario: ").strip()
             isbn = input("ISBN libro: ").strip()
-            print("Devolución realizada." if biblioteca.devolver_libro(id_usuario, isbn) else "No se pudo devolver.")
+            print("Devolución realizada." if biblioteca.return_book(id_usuario, isbn) else "No se pudo devolver.")
         elif opcion == "6":
-            for libro in biblioteca.libros.values():
+            for libro in biblioteca.books.values():
                 print(libro)
         elif opcion == "0":
             break
