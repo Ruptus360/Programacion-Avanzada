@@ -1,0 +1,41 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Ejercicio1_5 <<module>> {
+    ' Operaciones (lambdas)
+    + add = lambda *args : sum(args)
+    + subtract = lambda a, b : a - b
+    + multiply = lambda *args : _multiply_values(args)
+    + divide = lambda a, b : None si b == 0, si no a / b
+    --
+    ' Funciones
+    - _multiply_values(values) : int | float
+    + operation_logger(func) : wrapper <<decorador>>
+    + math_operation(operation, *args, **kwargs) <<@operation_logger>>
+    + main() : None
+}
+
+class wrapper <<función interna>> {
+    + wrapper(operation, *args, **kwargs) : result
+}
+
+Ejercicio1_5 ..> wrapper : operation_logger\ndevuelve
+wrapper ..> Ejercicio1_5 : llama a func\n(math_operation original)
+
+note right of wrapper
+  Ejecuta func(operation, *args, **kwargs),
+  imprime "[LOG] Operacion: ..., entradas=..., resultado=..."
+  y devuelve el resultado
+end note
+
+note bottom of Ejercicio1_5
+  math_operation:
+  - si operation es divide y args[1] == 0:
+    imprime "Divion entre 0" y devuelve None
+  - si no: devuelve operation(*args)
+  multiply usa _multiply_values para multiplicar
+  todos los valores
+  main() prueba add, subtract, multiply, divide
+  (incluida la división entre 0) y add con 5 valores
+end note
+@enduml
