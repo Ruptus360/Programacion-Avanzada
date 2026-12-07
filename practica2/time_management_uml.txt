@@ -1,0 +1,47 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Time {
+    {static} + TIME_FORMATS : list = ["AM", "PM", "24 HOURS"]
+    {static} + time_count : int = 0
+    # _hours : int
+    # _minutes : int
+    # _seconds : int
+    # _time_format : str
+    + __init__(hours, minutes, seconds, time_format) : None
+    + <<property>> hours : int
+    + <<property>> minutes : int
+    + <<property>> seconds : int
+    + <<property>> time_format : str
+    - __assign_format(time_format) : bool
+    # _is_valid_time(hours, minutes, seconds, time_format) : bool
+    + set_time(hours, minutes, seconds, time_format) : bool
+    + get_time() : None
+    {static} + from_strin() : Time <<classmethod>>
+    {static} + get_time_count() : int <<classmethod>>
+}
+
+class time_management <<module>> {
+    + main() : None
+}
+
+time_management ..> Time : crea y usa
+Time ..> Time : from_strin() crea instancia
+
+note right of Time::hours
+  setter: int >= 0
+  (TypeError si no es válido)
+end note
+note right of Time::minutes
+  setter: int entre 0 y 59
+  (ValueError si no es válido)
+end note
+note right of Time::seconds
+  setter: int entre 0 y 59
+  (TypeError / ValueError)
+end note
+note right of Time::time_format
+  setter: debe estar en TIME_FORMATS
+  (ValueError si no es válido)
+end note
+@enduml
