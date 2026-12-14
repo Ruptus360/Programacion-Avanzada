@@ -1,0 +1,96 @@
+DIAGRAMA DE CLASES UML
+
+Visibilidad:  - privado   + público   (clase) miembro de clase   (abstracto)
+
++----------------------------------------------------------------------+
+| Ambulatorio                                                          |
++----------------------------------------------------------------------+
+| - nombre: str                                                        |
+| - medico: list                                                       |
++----------------------------------------------------------------------+
+| + nombre: str  <<property>>                                          |
+| + anadir_medico(medico: Medico): None                                |
+| + obtener_medico(i: int): Medico                                     |
+| + num_medicos(): int                                                 |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
+| Medico                                                               |
++----------------------------------------------------------------------+
+| - identif: str                                                       |
+| - nombre: str                                                        |
+| - horario: str                                                       |
+| - pacientes: dict                                                    |
+| - periodos: list                                                     |
+| - hora_periodo: list  (clase)                                        |
++----------------------------------------------------------------------+
+| + identif: str  <<property>>                                         |
+| + nombre: str  <<property>>                                          |
+| + horario: str  <<property>>                                         |
+| + anadir_paciente(paciente: Paciente): None                          |
+| + obtener_paciente(id_paciente: str): Paciente | None                |
+| + anadir_cita_paciente(hora: str, id_paciente: str): bool            |
+| + siguiente_cita(): str                                              |
+| + periodos_libres(): list                                            |
+| + num_periodos(): int                                                |
+| + num_pacientes(): int                                               |
+| + total_pacientes_citados(): int                                     |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
+| Citas                                                                |
++----------------------------------------------------------------------+
+| - hora: str                                                          |
+| - pacientes_citados: dict                                            |
+| + citas_por_periodo: int  (clase)                                    |
++----------------------------------------------------------------------+
+| + hora: str  <<property>>                                            |
+| + anadir_paciente(paciente: Paciente): None                          |
+| + siguiente_paciente(): Paciente                                     |
+| + num_pacientes_citados(): int                                       |
+| + asignar_citas_por_periodo(n: int): None  (clase)                   |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
+| Paciente  <<abstract>>                                               |
++----------------------------------------------------------------------+
+| - identif: str                                                       |
++----------------------------------------------------------------------+
+| + identif: str  <<property>>                                         |
+| + tipo(): str  (abstracto)                                           |
++----------------------------------------------------------------------+
+
++----------------------------------+  +--------------------------------+
+| Adulto                           |  | Infantil                       |
++----------------------------------+  +--------------------------------+
+| - en_activo: bool                |  | - edad: int                    |
+|                                  |  | - sexo: str                    |
++----------------------------------+  +--------------------------------+
+| + tipo(): str                    |  | + tipo(): str                  |
+| + esta_activo(): bool            |  | + es_varon(): bool             |
++----------------------------------+  +--------------------------------+
+
++----------------------------------+  +--------------------------------+
+| PeriodoCompletoError             |  | SinPacientesError              |
++----------------------------------+  +--------------------------------+
+
+
+RELACIONES
+
+Herencia (el triángulo apunta a la clase base):
+
+              Paciente                            Exception
+                 /_\                                 /_\
+                  |                                   |
+          +-------+-------+                  +--------+---------+
+          |               |                  |                  |
+       Adulto         Infantil     PeriodoCompletoError  SinPacientesError
+
+Agregación (<>), composición (<#>) y dependencia (- - >):
+
+  Ambulatorio  1    <>-------- 0..*  Medico
+  Medico       1   <#>-------- 0..*  Citas
+  Medico       1    <>-------- 0..*  Paciente
+  Citas        0..* <>-------- 0..*  Paciente
+  Citas             - - - - - >      PeriodoCompletoError  (lanza)
+  Citas             - - - - - >      SinPacientesError     (lanza)
